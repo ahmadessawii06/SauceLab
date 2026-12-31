@@ -136,7 +136,7 @@ export class SauceStrand extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshPhys
     this.visible = last > first;
     if (!this.visible) return;
     for (let i = first; i <= last; i++) {
-      const center = this.centers[i]!, r = this.radius(i / this.segments, time);
+      const center = this.centers[i]!, r = this.radius(i / this.segments, time) * (from > 0 ? Math.sqrt(clamp01((i - first) / 7)) : 1);
       for (let j = 0; j <= this.sides; j++) {
         const k = (i * (this.sides + 1) + j) * 3;
         array[k] = center.x + this.normals[k]! * r;

@@ -127,6 +127,24 @@
       "title": "Ready to Create Your Signature Sauce?",
       "description": "Mix Progress sauces, explore AI ideas, and bring your next recipe to life.",
       "button": "Enter the Interactive Lab"
+    },
+    "story": {
+      "pour": {
+        "title": "Pour",
+        "description": "Start with a Progress sauce and measure every gram."
+      },
+      "season": {
+        "title": "Season",
+        "description": "Add garlic, lemon, tomato or pepper to make it yours."
+      },
+      "stir": {
+        "title": "Stir",
+        "description": "Blend it, then see estimated flavor, heat and color."
+      },
+      "finale": {
+        "title": "Now make your own",
+        "action": "Start mixing"
+      }
     }
   },
   "products": {

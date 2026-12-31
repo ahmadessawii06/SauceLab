@@ -88,11 +88,11 @@ test('Products V2: all ten details and Lab handoffs remain functional',async({pa
 test('Products V2: honest offline preview, retry and Home pixels preserved',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});await mockCatalog(page);
   await page.addInitScript(()=>localStorage.setItem('saucelab.language','ar'));
-  await page.setViewportSize({width:1440,height:900});await page.goto('/');await expect(page.locator('.home-hero-composition')).toBeVisible();
+  await page.setViewportSize({width:1440,height:900});await page.goto('/');await expect(page.locator('.story-still')).toBeVisible();
   await page.locator('img').evaluateAll(es=>Promise.all(es.map(e=>{if(!(e instanceof HTMLImageElement))throw new Error('Expected image');return e.decode();})));
   const before=await page.screenshot({path:'docs/screenshots/products-v2/home-before-regression.png'});
   await page.goto('/products');await expect(page.locator('.sl-pv2')).toBeVisible();
-  await page.goto('/');await expect(page.locator('.home-hero-composition')).toBeVisible();
+  await page.goto('/');await expect(page.locator('.story-still')).toBeVisible();
   await page.locator('img').evaluateAll(es=>Promise.all(es.map(e=>{if(!(e instanceof HTMLImageElement))throw new Error('Expected image');return e.decode();})));
   const after=await page.screenshot({path:'docs/screenshots/products-v2/home-after.png'});
   const pixelComparison = await page.evaluate(async images => {

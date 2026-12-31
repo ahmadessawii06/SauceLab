@@ -2,7 +2,7 @@ import { ArrowRight, Bookmark, BrainCircuit, ChefHat, CircleCheck, FlaskConical,
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Reveal } from '../components/Reveal';
-import { HomeHeroComposition } from '../features/home/HomeHeroComposition';
+import { SauceStory } from '../features/home/SauceStory';
 import '../features/home/home-polish.css';
 
 const features = [
@@ -35,24 +35,8 @@ export function HomePage() {
   const format = new Intl.NumberFormat(i18n.resolvedLanguage);
   return (
     <div className="home-page">
+      <SauceStory />
       <div className="home-first-screen">
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="hero-background" aria-hidden="true" />
-        <div className="site-container hero-grid">
-          <Reveal className="hero-copy">
-            <div className="home-v2-wordmark" aria-hidden="true">Sauce<span>Lab</span></div>
-            <h1 id="hero-title"><span>{t('landing.hero.headline')}</span>{' '}<em>{t('landing.hero.innovate')}</em></h1>
-            <p className="hero-description">{t('landing.hero.description')}</p>
-            <div className="hero-actions">
-              <Link to="/products" className="button button-primary"><FlaskConical size={20} aria-hidden="true" />{t('landing.hero.start')}<ArrowRight className="directional-icon" size={19} aria-hidden="true" /></Link>
-              <Link to="/lab" className="button button-secondary"><FlaskConical size={19} aria-hidden="true" />{t('landing.hero.explore')}</Link>
-            </div>
-
-          </Reveal>
-          <Reveal className="hero-visual"><HomeHeroComposition /></Reveal>
-        </div>
-      </section>
-
       <section className="site-container feature-section" aria-label={t('landing.features.label')}>
         <div className="feature-grid">
           {features.map(({ key, to, art }) => (

@@ -127,6 +127,24 @@
       "title": "İmza Sosunuzu Oluşturmaya Hazır mısınız?",
       "description": "Progress soslarını karıştır, yapay zekâ fikirlerini keşfet ve yeni tarifini hayata geçir.",
       "button": "İnteraktif Laboratuvara Gir"
+    },
+    "story": {
+      "pour": {
+        "title": "Dök",
+        "description": "Bir Progress sosuyla başlayın, her gramı ölçün."
+      },
+      "season": {
+        "title": "Tatlandır",
+        "description": "Sarımsak, limon, domates veya biber ekleyip kendinize özgü yapın."
+      },
+      "stir": {
+        "title": "Karıştır",
+        "description": "Harmanlayın; tahmini lezzeti, acılığı ve rengi görün."
+      },
+      "finale": {
+        "title": "Şimdi kendi sosunuzu yapın",
+        "action": "Karıştırmaya başla"
+      }
     }
   },
   "products": {
