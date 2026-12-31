@@ -22,13 +22,9 @@ for (const lang of ['ar', 'en', 'tr']) {
       await page.locator('img').evaluateAll(images => Promise.all(images.map(image => { if (!(image instanceof HTMLImageElement)) throw new Error('Expected image'); image.loading = 'eager'; return image.decode(); })));
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0,y); await new Promise(r => setTimeout(r,35)); } window.scrollTo(0,0); });
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await expect(page.locator('.v2-bottle')).toHaveCount(3);
+      await expect(page.locator('.flavor-still')).toBeVisible();
+      await expect(page.locator('.flavor-choices button')).toHaveCount(10);
       await expect(page.locator('.feature-art')).toHaveCount(3);
-      if (width! > 760) {
-        const stage = await page.locator('.hero-visual').boundingBox();
-        const copy = await page.locator('.hero-copy').boundingBox();
-        expect(stage!.x).toBeLessThan(copy!.x);
-      }
       await page.screenshot({ path:`docs/screenshots/home-v2/after-${lang}-${width}.png`,fullPage:true });
       if (lang === 'ar' && width === 1198) await page.screenshot({path:'docs/screenshots/home-v2/reference-comparison-after.png'});
     }

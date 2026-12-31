@@ -127,6 +127,24 @@
       "title": "İmza Sosunuzu Oluşturmaya Hazır mısınız?",
       "description": "Progress soslarını karıştır, yapay zekâ fikirlerini keşfet ve yeni tarifini hayata geçir.",
       "button": "İnteraktif Laboratuvara Gir"
+    },
+    "flavors": {
+      "hot-chili": "ACI|CHILI",
+      "mustard": "HAR|DAL",
+      "hot-ketchup": "ACI|KETÇAP",
+      "mayonnaise": "MAYO|NEZ",
+      "barbecue": "BAR|BEKÜ",
+      "thousand-island": "THOUSAND|ISLAND",
+      "ketchup": "KET|ÇAP",
+      "amba": "AM|BA",
+      "sweet-chili": "TATLI|CHILI",
+      "mexicano": "MEKSİ|KA"
+    },
+    "picker": {
+      "label": "Bir sos seçin",
+      "previous": "Önceki sos",
+      "next": "Sonraki sos",
+      "mix": "Bu sosu Laboratuvar'da karıştır"
     }
   },
   "products": {

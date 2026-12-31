@@ -127,6 +127,24 @@
       "title": "Ready to Create Your Signature Sauce?",
       "description": "Mix Progress sauces, explore AI ideas, and bring your next recipe to life.",
       "button": "Enter the Interactive Lab"
+    },
+    "flavors": {
+      "hot-chili": "HOT|CHILI",
+      "mustard": "MUS|TARD",
+      "hot-ketchup": "HOT|KETCHUP",
+      "mayonnaise": "MAYON|NAISE",
+      "barbecue": "BARB|ECUE",
+      "thousand-island": "THOUSAND|ISLAND",
+      "ketchup": "KET|CHUP",
+      "amba": "AM|BA",
+      "sweet-chili": "SWEET|CHILI",
+      "mexicano": "MEXI|CANO"
+    },
+    "picker": {
+      "label": "Choose a sauce",
+      "previous": "Previous sauce",
+      "next": "Next sauce",
+      "mix": "Mix this sauce in the Lab"
     }
   },
   "products": {

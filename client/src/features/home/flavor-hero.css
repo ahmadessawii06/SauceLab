@@ -1,0 +1,53 @@
+/* Home hero: one sauce at a time owns the whole stage. */
+.flavor-hero { --display:'Lalezar','Segoe UI','Noto Sans Arabic',sans-serif; position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; height:clamp(620px,calc(100svh - 76px),940px); padding:0 clamp(24px,4vw,76px) 84px; color:var(--flavor-text); background:var(--flavor-bg); }
+.flavor-stage { position:absolute; inset:0; z-index:0; cursor:grab; touch-action:pan-y; user-select:none; }
+.flavor-stage:active { cursor:grabbing; }
+.flavor-stage canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.flavor-hero[data-ready] canvas { opacity:1; }
+.flavor-still { position:absolute; left:50%; top:50%; height:76%; width:auto; max-width:none; transform:translate(-50%,-50%) rotate(4deg); pointer-events:none; }
+.flavor-hero[data-ready] .flavor-still { visibility:hidden; }
+
+.flavor-name { --joined:0; position:absolute; inset:3% clamp(16px,2.5vw,48px) auto; height:50%; display:grid; grid-template-columns:1fr 1fr; align-items:center; column-gap:clamp(130px,23svh,215px); font-family:var(--display); line-height:1; color:var(--flavor-ink); white-space:nowrap; }
+/* Joined Arabic letters keep their connecting stroke hidden behind the bottle. */
+.flavor-name.is-cursive { column-gap:clamp(70px,13svh,120px); }
+.flavor-name span { justify-self:start; }
+.flavor-name span:first-child { justify-self:end; }
+
+.flavor-wave { position:absolute; inset:0 -18%; width:136%; height:100%; z-index:2; visibility:hidden; pointer-events:none; }
+.flavor-drip { position:absolute; inset:auto 0 -1px; width:100%; height:58px; z-index:3; transform:scaleY(-1); color:#fcf7ed; pointer-events:none; }
+
+.flavor-copy,.flavor-panel { position:relative; z-index:1; pointer-events:none; }
+.flavor-copy a,.flavor-panel a,.flavor-panel button { pointer-events:auto; }
+.flavor-copy { max-width:440px; }
+.flavor-copy h1 { font-family:var(--display); font-weight:400; font-size:clamp(28px,2.7vw,44px); line-height:1.15; }
+.flavor-copy p { margin:8px 0 20px; max-width:38ch; font-size:16px; line-height:1.6; }
+.home-v2-shell .flavor-hero .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:0; }
+.flavor-button { display:inline-flex; align-items:center; gap:9px; min-height:50px; padding:12px 24px; border-radius:30px; order:-1; color:var(--flavor-bg); background:var(--flavor-text); font-weight:650; }
+.flavor-button:hover { box-shadow:0 0 0 4px color-mix(in srgb,var(--flavor-text) 28%,transparent); }
+.flavor-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:650; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+.flavor-link:hover { text-decoration-thickness:4px; }
+
+.flavor-panel { justify-self:end; display:flex; flex-direction:column; align-items:flex-end; text-align:end; max-width:100%; }
+.flavor-current { font-family:var(--display); font-size:clamp(24px,2.1vw,34px); line-height:1.2; }
+.flavor-picker { display:flex; align-items:center; gap:6px; margin-top:8px; max-width:100%; }
+.flavor-choices { display:flex; align-items:end; }
+.flavor-choices button { width:clamp(26px,2.5vw,38px); height:66px; padding:4px 0; border-bottom:3px solid transparent; overflow:hidden; }
+.flavor-choices img { width:100%; height:100%; object-fit:cover; opacity:.72; transition:transform .2s var(--ease),opacity .2s; }
+.flavor-choices button:hover img,.flavor-choices button[aria-pressed=true] img { opacity:1; transform:translateY(-2px); }
+.flavor-choices button[aria-pressed=true] { border-color:currentColor; }
+.flavor-arrow { display:grid; place-items:center; flex:none; width:44px; height:44px; border:2px solid currentColor; border-radius:50%; }
+.flavor-arrow:hover { color:var(--flavor-bg); background:var(--flavor-text); }
+.home-v2-shell .flavor-hero :focus-visible { outline-color:currentColor; }
+.home-v2-shell .flavor-hero + .feature-section { margin-top:18px; }
+
+@media(max-width:900px) {
+  .flavor-hero { grid-template-columns:minmax(0,1fr); align-content:end; justify-items:center; gap:18px; height:auto; min-height:calc(100svh - 72px); padding:max(56svh,390px) 20px 76px; text-align:center; }
+  .flavor-stage { inset:0 0 auto; height:max(56svh,390px); }
+  .flavor-name { --joined:1; inset:2% 16px auto; height:34%; display:flex; justify-content:center; }
+  .flavor-name,.flavor-name.is-cursive { column-gap:0; }
+  .flavor-still { top:54%; height:80%; }
+  .flavor-panel { order:-1; justify-self:center; align-items:center; text-align:center; }
+  .flavor-choices button { width:clamp(23px,6.6vw,38px); height:58px; }
+  .home-v2-shell .flavor-hero .hero-actions { justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) { .flavor-choices img { transition:none; } }
